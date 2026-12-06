@@ -108,56 +108,46 @@
   .case-body ul { margin: 0 0 1.25rem; padding-left: 1.1rem; max-width: var(--measure); }
   .case-body li { margin-bottom: 0.35rem; }
 
-  /* Tool */
+  /* Tools */
   .tool-section { padding-top: 5rem; }
   .tool {
     background: var(--green-deep); color: var(--paper);
     border-radius: 6px; padding: 2.5rem;
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start;
   }
   .tool h2 { color: var(--paper); }
   .tool .section-intro { color: #C9D6CF; }
-  .tool form { display: grid; gap: 1.25rem; }
-  .field label, fieldset legend { display: block; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
-  .field input {
-    width: 100%; font: inherit; font-size: 1rem;
-    padding: 0.7rem 0.8rem; border-radius: 4px;
-    border: 1.5px solid #6F8F82; background: #F5F7F3; color: var(--ink);
+  .tool-kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mark); margin: 0 0 0.6rem; }
+  .tool h3 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 0.75rem; color: var(--paper); }
+  .tool p { max-width: var(--measure); }
+  .flow { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 0.9rem; counter-reset: flow; }
+  .flow li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; align-items: start; color: #E4ECE7; }
+  .flow li::before {
+    counter-increment: flow; content: counter(flow);
+    width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--mark); color: var(--ink); font-weight: 700;
   }
-  .hint { font-size: 0.9rem; color: #C9D6CF; margin: 0.35rem 0 0; }
-  fieldset { border: 0; margin: 0; padding: 0; }
-  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1rem; }
-  .checks label { display: flex; gap: 0.5rem; align-items: center; font-size: 1rem; cursor: pointer; }
-  .checks input { width: 1.1rem; height: 1.1rem; accent-color: var(--mark); }
+  .flow strong { color: var(--paper); display: block; }
+  .tool-result { color: #E4ECE7; margin: 0 0 1.5rem; }
+  .tool-result mark { background: var(--mark); color: var(--ink); padding: 0 0.2em; white-space: nowrap; }
   .btn {
-    font: inherit; font-weight: 700; font-size: 1rem;
-    background: var(--mark); color: var(--ink);
-    border: 0; border-radius: 4px; padding: 0.8rem 1.4rem; cursor: pointer; justify-self: start;
+    display: inline-block; font-weight: 700; font-size: 1rem; text-decoration: none;
+    background: var(--mark); color: var(--ink); border-radius: 4px; padding: 0.8rem 1.4rem;
   }
   .btn:hover { background: #F7D978; }
-  .error { color: #FFD9A8; font-weight: 500; margin: 0; min-height: 1.6em; }
-  .results { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
-  .results li { background: rgba(245, 247, 243, 0.08); border-radius: 4px; padding: 0.75rem 0.9rem; }
-  .results .placement { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
-  .results code { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; word-break: break-all; color: #E4ECE7; margin-top: 0.35rem; }
-  .copy {
-    font: inherit; font-size: 0.85rem; font-weight: 700;
-    background: transparent; color: var(--paper); border: 1.5px solid #8FAA9F; border-radius: 4px;
-    padding: 0.2rem 0.6rem; cursor: pointer;
-  }
-  .copy:hover { border-color: var(--mark); }
-  .empty { color: #C9D6CF; margin: 0; }
-  .demo-card {
-    margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem 1.75rem;
-    display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;
-  }
-  .demo-card h3 { font-size: 1.2rem; margin: 0 0 0.35rem; }
-  .demo-card p { margin: 0; max-width: var(--measure); color: var(--muted); }
-  .demo-link {
-    font-weight: 700; text-decoration: none; white-space: nowrap;
-    background: var(--green); color: var(--paper); border-radius: 4px; padding: 0.75rem 1.2rem;
-  }
-  .demo-link:hover { background: var(--green-deep); }
+  .preview { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 1.5rem; }
+  .preview-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+  .preview-head strong { font-size: 1rem; }
+  .preview-head span { font-size: 0.8rem; color: var(--muted); }
+  .kit { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .kit li { border: 1.5px solid var(--line); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.85rem; background: #FBFCFA; }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .bars li { display: grid; grid-template-columns: 9.5rem 1fr 2.25rem; gap: 0.6rem; align-items: center; font-size: 0.85rem; }
+  .bars .bar { height: 0.7rem; border-radius: 2px; background: var(--green); }
+  .bars .untracked .bar { background: #B8C4BD; }
+  .bars .untracked { color: var(--muted); }
+  .bars .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .preview-note { font-size: 0.8rem; color: var(--muted); margin: 1rem 0 0; }
 
   /* About + contact */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
@@ -173,10 +163,10 @@
     .case-body { grid-template-columns: 1fr; }
     .case-body h3 { padding-top: 0; }
     .tool { grid-template-columns: 1fr; padding: 1.75rem 1.25rem; }
+    .bars li { grid-template-columns: 7.5rem 1fr 2rem; }
     .two-col { grid-template-columns: 1fr; gap: 1rem; }
     .site-nav { gap: 1rem; }
   }
-  @media (max-width: 420px) { .checks { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -186,7 +176,7 @@
     <a class="site-name" href="#top">Patrick Thornham</a>
     <nav class="site-nav" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#tool">Tool</a>
+      <a href="#tools">Tools</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -313,49 +303,37 @@
       </div>
     </section>
 
-    <section id="tool" class="tool-section" aria-labelledby="tool-heading">
+    <section id="tools" class="tool-section" aria-labelledby="tools-heading">
       <div class="tool">
         <div>
-          <h2 id="tool-heading">Try one of my tools</h2>
-          <p class="section-intro">This is a public version of the tracking-link builder our marketing team uses. Every placement in a campaign gets a link in the same format, which is what makes campaign reporting trustworthy.</p>
-          <form id="utm-form" novalidate>
-            <div class="field">
-              <label for="utm-url">Landing page</label>
-              <input id="utm-url" type="url" placeholder="https://example.com/webinar" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="utm-campaign">Campaign name</label>
-              <input id="utm-campaign" type="text" placeholder="Spring webinar 2027" autocomplete="off" required>
-              <p class="hint">Spaces and capitals are cleaned up for you.</p>
-            </div>
-            <fieldset>
-              <legend>Placements</legend>
-              <div class="checks">
-                <label><input type="checkbox" value="email-1" checked> Email 1</label>
-                <label><input type="checkbox" value="email-2" checked> Email 2</label>
-                <label><input type="checkbox" value="email-3"> Email 3</label>
-                <label><input type="checkbox" value="rep-share" checked> Rep share link</label>
-                <label><input type="checkbox" value="linkedin-paid"> LinkedIn, paid</label>
-                <label><input type="checkbox" value="linkedin-organic"> LinkedIn, organic</label>
-                <label><input type="checkbox" value="webinar-live"> Link shared during webinar</label>
-                <label><input type="checkbox" value="newsletter"> Newsletter</label>
-              </div>
-            </fieldset>
-            <button class="btn" type="submit">Build links</button>
-            <p class="error" id="utm-error" role="alert"></p>
-          </form>
+          <p class="tool-kicker">Tools I've built</p>
+          <h2 id="tools-heading">One page that runs an entire webinar program</h2>
+          <p class="section-intro">A public demo of the webinar program tool my team uses, rebuilt with a fictional company and dummy data.</p>
+          <ol class="flow">
+            <li><span><strong>Notes in</strong>Start from the team's planning-meeting notes.</span></li>
+            <li><span><strong>Campaign out</strong>Get the brief, a tracked link for every placement, every email, the recording page, a knowledge base article and a QA checklist.</span></li>
+            <li><span><strong>Results back</strong>See registrations, MQLs and pipeline traced to each link, and what gets lost without one.</span></li>
+          </ol>
+          <p class="tool-result">Timed on a real webinar, it cut the work by <mark>two-thirds</mark>.</p>
+          <a class="btn" href="/webinar-demo/">Try the demo →</a>
         </div>
-        <div aria-live="polite">
-          <p class="empty" id="utm-empty">Your links will appear here, one for each placement you choose.</p>
-          <ul class="results" id="utm-results"></ul>
+        <div class="preview" aria-label="Preview of the demo's output, with sample data">
+          <div class="preview-head"><strong>Campaign kit</strong><span>Generated from notes</span></div>
+          <ul class="kit">
+            <li>Brief + agenda</li><li>10 tracked links</li><li>5 emails</li><li>Recording page</li><li>KB article</li><li>QA checklist</li>
+          </ul>
+          <div class="preview-head"><strong>Registrations by placement</strong><span>Sample data</span></div>
+          <ul class="bars">
+              <li><span>Invite email 1</span><span class="bar" style="width:100%"></span><span class="num">142</span></li>
+              <li><span>Paid LinkedIn</span><span class="bar" style="width:62%"></span><span class="num">88</span></li>
+              <li><span>Invite email 2</span><span class="bar" style="width:57%"></span><span class="num">81</span></li>
+              <li><span>Rep share link</span><span class="bar" style="width:45%"></span><span class="num">64</span></li>
+              <li><span>Website banner</span><span class="bar" style="width:27%"></span><span class="num">39</span></li>
+              <li><span>Reminder email</span><span class="bar" style="width:23%"></span><span class="num">33</span></li>
+              <li class="untracked"><span>Untracked (no UTM)</span><span class="bar" style="width:12%"></span><span class="num">17</span></li>
+          </ul>
+          <p class="preview-note">Fictional company and numbers. The demo runs in your browser.</p>
         </div>
-      </div>
-      <div class="demo-card">
-        <div>
-          <h3>Webinar program tool</h3>
-          <p>Turn planning notes into a complete campaign, from invites to the recording page, then see which links drove pipeline. Interactive demo with dummy data.</p>
-        </div>
-        <a class="demo-link" href="/webinar-demo/">Try the demo →</a>
       </div>
     </section>
 
@@ -385,98 +363,5 @@
   <div class="wrap">Patrick Thornham, Denver, Colorado</div>
 </footer>
 
-<script>
-(function () {
-  var placements = {
-    "email-1":          { label: "Email 1", source: "email", medium: "email", content: "email-1" },
-    "email-2":          { label: "Email 2", source: "email", medium: "email", content: "email-2" },
-    "email-3":          { label: "Email 3", source: "email", medium: "email", content: "email-3" },
-    "rep-share":        { label: "Rep share link", source: "sales", medium: "rep-share", content: "rep-link" },
-    "linkedin-paid":    { label: "LinkedIn, paid", source: "linkedin", medium: "paid-social", content: "sponsored-post" },
-    "linkedin-organic": { label: "LinkedIn, organic", source: "linkedin", medium: "organic-social", content: "post" },
-    "webinar-live":     { label: "Link shared during webinar", source: "webinar", medium: "live-event", content: "in-session-link" },
-    "newsletter":       { label: "Newsletter", source: "newsletter", medium: "email", content: "feature" }
-  };
-
-  var form = document.getElementById("utm-form");
-  var urlInput = document.getElementById("utm-url");
-  var campaignInput = document.getElementById("utm-campaign");
-  var errorEl = document.getElementById("utm-error");
-  var results = document.getElementById("utm-results");
-  var empty = document.getElementById("utm-empty");
-
-  function slug(text) {
-    return text.toLowerCase().trim()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  }
-
-  function parseUrl(raw) {
-    var value = raw.trim();
-    if (!value) return null;
-    if (!/^https?:\/\//i.test(value)) value = "https://" + value;
-    try {
-      var u = new URL(value);
-      return u.hostname.indexOf(".") > 0 ? u : null;
-    } catch (e) { return null; }
-  }
-
-  function copyText(text, button) {
-    function done() {
-      button.textContent = "Copied";
-      setTimeout(function () { button.textContent = "Copy"; }, 1600);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { button.textContent = "Select and copy"; });
-    } else {
-      button.textContent = "Select and copy";
-    }
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    errorEl.textContent = "";
-
-    var base = parseUrl(urlInput.value);
-    var campaign = slug(campaignInput.value);
-    var chosen = Array.prototype.slice.call(form.querySelectorAll(".checks input:checked")).map(function (c) { return c.value; });
-
-    if (!base) { errorEl.textContent = "Enter a full web address, like https://example.com/page."; urlInput.focus(); return; }
-    if (!campaign) { errorEl.textContent = "Enter a campaign name."; campaignInput.focus(); return; }
-    if (!chosen.length) { errorEl.textContent = "Choose at least one placement."; return; }
-
-    results.innerHTML = "";
-    chosen.forEach(function (key) {
-      var p = placements[key];
-      var u = new URL(base.toString());
-      u.searchParams.set("utm_source", p.source);
-      u.searchParams.set("utm_medium", p.medium);
-      u.searchParams.set("utm_campaign", campaign);
-      u.searchParams.set("utm_content", p.content);
-      var link = u.toString();
-
-      var li = document.createElement("li");
-      var head = document.createElement("div");
-      head.className = "placement";
-      var name = document.createElement("span");
-      name.textContent = p.label;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "copy";
-      btn.textContent = "Copy";
-      btn.setAttribute("aria-label", "Copy link for " + p.label);
-      btn.addEventListener("click", function () { copyText(link, btn); });
-      head.appendChild(name);
-      head.appendChild(btn);
-      var code = document.createElement("code");
-      code.textContent = link;
-      li.appendChild(head);
-      li.appendChild(code);
-      results.appendChild(li);
-    });
-    empty.hidden = true;
-  });
-})();
-</script>
 </body>
 </html>
