@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<title>Handyman Services · Patrick Thornham</title>
+<meta name="description" content="Smoke and carbon monoxide detector installs and small repairs for Denver rental units, so they're ready for inspection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F7F3;
+    --ink: #1D2A24;
+    --green: #2E5E4E;
+    --green-deep: #234A3D;
+    --muted: #56665E;
+    --line: #D3DBD5;
+    --mark: #F2C94C;
+    --measure: 40rem;
+    --wide: 68rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green); text-underline-offset: 0.18em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
+
+  .site-header { padding: 1.5rem 0; }
+  .site-header .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .site-name { font-weight: 800; text-decoration: none; color: var(--ink); font-size: 1.05rem; }
+  .site-nav { display: flex; gap: 1.5rem; font-size: 1rem; }
+  .site-nav a { color: var(--muted); text-decoration: none; }
+  .site-nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  .hero { padding: 4.5rem 0 3.5rem; }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+    line-height: 1.02; letter-spacing: -0.03em; font-weight: 800;
+    max-width: 14ch; margin: 0 0 1.75rem;
+  }
+  .lead { font-size: 1.3rem; line-height: 1.5; color: var(--muted); max-width: 36rem; margin: 0 0 2rem; }
+  .btn {
+    display: inline-block; font-weight: 700; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer;
+    background: var(--mark); color: var(--ink); border-radius: 4px; padding: 0.8rem 1.4rem; font-family: inherit;
+  }
+  .btn:hover { background: #F7D978; color: var(--ink); }
+
+  .proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .proof li { border-top: 2px solid var(--ink); padding-top: 1rem; font-size: 1.1rem; line-height: 1.45; }
+  .proof strong { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.35rem; }
+  mark { background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%); color: inherit; padding: 0 0.08em; }
+
+  section { padding: 5rem 0 0; }
+  h2 { font-size: 2rem; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 0.75rem; font-weight: 800; }
+  .section-intro { color: var(--muted); max-width: var(--measure); margin: 0 0 2rem; }
+
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 3rem; border-bottom: 1px solid var(--line); }
+  .service { border-top: 1px solid var(--line); padding: 1.5rem 0; }
+  .service h3 { font-size: 1.3rem; margin: 0 0 0.4rem; letter-spacing: -0.01em; }
+  .service p { margin: 0; color: var(--muted); max-width: 30rem; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: step; }
+  .steps li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; align-items: start; }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--mark); color: var(--ink); font-weight: 700;
+  }
+  .steps strong { display: block; }
+  .steps span { color: var(--muted); }
+
+  .book { background: var(--green-deep); color: var(--paper); border-radius: 6px; padding: 2.5rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem; align-items: start; }
+  .book h2 { color: var(--paper); }
+  .book p { color: #C9D6CF; max-width: var(--measure); }
+  .book .kicker { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mark); margin: 0 0 0.6rem; }
+  .book a { color: var(--mark); }
+  .contact-list { list-style: none; padding: 0; margin: 1.5rem 0 0; font-size: 1.2rem; }
+  .contact-list li { margin-bottom: 0.4rem; }
+  form { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 1.5rem; display: grid; gap: 1rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: grid; gap: 0.3rem; font-size: 0.95rem; font-weight: 500; }
+  input, select, textarea {
+    font: inherit; font-size: 1rem; color: var(--ink); background: #FBFCFA;
+    border: 1.5px solid var(--line); border-radius: 4px; padding: 0.6rem 0.7rem; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--green); }
+  textarea { min-height: 6rem; resize: vertical; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .checks { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+  .checks label { display: flex; align-items: center; gap: 0.4rem; font-weight: 400; }
+  .checks input { width: auto; }
+  .book .form-status { font-size: 0.95rem; color: var(--ink); margin: 0; min-height: 1.2em; }
+  .book .form-status a { color: var(--green); }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+
+  footer { margin-top: 6rem; padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 800px) {
+    .hero { padding-top: 2.5rem; }
+    .proof, .steps, .services { grid-template-columns: 1fr; }
+    .proof, .steps { gap: 1.5rem; }
+    .book { grid-template-columns: 1fr; padding: 1.75rem 1.25rem; }
+    .row { grid-template-columns: 1fr; }
+    .site-nav { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="#top">Patrick Thornham · Handyman Services</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#book">Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Rental units, ready for inspection.</h1>
+      <p class="lead">I install smoke and carbon monoxide detectors and take care of the small repairs that hold up a rental inspection, for landlords and property managers in the Denver area.</p>
+      <a class="btn" href="#book">Request a visit</a>
+    </div>
+
+    <ul class="proof" aria-label="Why work with me">
+      <li><strong><mark>Inspection-focused</mark></strong>I work from your inspection report, so the fixes match what was flagged.</li>
+      <li><strong><mark>Several units, one trip</mark></strong>Group units by property and I'll handle them in a single visit.</li>
+      <li><strong><mark>Photos when done</mark></strong>You get a short list of what was done, with photos, to keep for your records.</li>
+    </ul>
+
+    <section id="services" aria-labelledby="services-h">
+      <h2 id="services-h">Services</h2>
+      <p class="section-intro">Small jobs that are quick to fix but easy to fail an inspection on. Not sure if something's on the list? Ask.</p>
+      <div class="services">
+        <div class="service">
+          <h3>Smoke detectors</h3>
+          <p>New installs and replacements in bedrooms, hallways and on every level, plus battery changes and testing.</p>
+        </div>
+        <div class="service">
+          <h3>Carbon monoxide detectors</h3>
+          <p>Installed near sleeping areas and fuel-burning appliances, tested before I leave.</p>
+        </div>
+        <div class="service">
+          <h3>Doors, locks and windows</h3>
+          <p>Sticking doors, loose handles, door closers, window latches and torn screens.</p>
+        </div>
+        <div class="service">
+          <h3>Safety fixes</h3>
+          <p>Loose handrails, missing outlet and switch cover plates, and fire extinguisher mounting.</p>
+        </div>
+        <div class="service">
+          <h3>Plumbing touch-ups</h3>
+          <p>Leaky faucets, running toilets, and recaulking tubs and sinks.</p>
+        </div>
+        <div class="service">
+          <h3>Small repairs</h3>
+          <p>Drywall patches, cabinet hinges, towel bars, blinds and other punch-list items.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <p class="section-intro">Send me what the inspector flagged, and I'll get it fixed before the re-inspection.</p>
+      <ol class="steps">
+        <li><div><strong>Send the list</strong><span>Share the inspection report or a quick list of what needs doing, and the unit addresses.</span></div></li>
+        <li><div><strong>Get a quote and a time</strong><span>I'll reply with a price and a time that works around your tenants.</span></div></li>
+        <li><div><strong>Done and documented</strong><span>I do the work, test every detector, and send photos of each fix.</span></div></li>
+      </ol>
+    </section>
+
+    <section id="book" aria-labelledby="book-h">
+      <div class="book">
+        <div>
+          <p class="kicker">Book a visit</p>
+          <h2 id="book-h">Tell me what needs doing</h2>
+          <p>Send the details with the form and I'll reply to confirm a price and a time.</p>
+          <ul class="contact-list">
+            <li><a href="mailto:ppthornham@gmail.com?subject=Handyman%20request">ppthornham@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <form id="request" novalidate>
+          <div class="row">
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Phone or email<input name="contact" autocomplete="email" required></label>
+          </div>
+          <label>Property address(es)<input name="address" autocomplete="street-address"></label>
+          <div class="row">
+            <label>Number of units<input name="units" type="number" min="1" inputmode="numeric"></label>
+            <label>Re-inspection date (if any)<input name="deadline" type="date"></label>
+          </div>
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="need" value="Smoke detectors"> Smoke detectors</label>
+              <label><input type="checkbox" name="need" value="CO detectors"> CO detectors</label>
+              <label><input type="checkbox" name="need" value="Doors, locks, windows"> Doors, locks, windows</label>
+              <label><input type="checkbox" name="need" value="Safety fixes"> Safety fixes</label>
+              <label><input type="checkbox" name="need" value="Plumbing touch-ups"> Plumbing</label>
+              <label><input type="checkbox" name="need" value="Other repairs"> Other</label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <label>Preferred day<input name="day" type="date"></label>
+            <label>Preferred time
+              <select name="time">
+                <option>Any time</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+                <option>Weekend</option>
+              </select>
+            </label>
+          </div>
+          <label>Details<textarea name="details" placeholder="What the inspector flagged, access notes, tenant contact..."></textarea></label>
+          <button class="btn" type="submit">Send request</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Patrick Thornham · Handyman Services</div>
+</footer>
+
+<script>
+  var FORMSPREE_URL = 'https://formspree.io/f/mzegznyr';
+  document.getElementById('request').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var status = document.getElementById('form-status');
+    var btn = f.querySelector('button[type="submit"]');
+    if (!f.name.value.trim() || !f.contact.value.trim()) {
+      status.textContent = 'Please add your name and a phone number or email so I can reach you.';
+      return;
+    }
+    var needs = Array.prototype.slice.call(f.querySelectorAll('input[name="need"]:checked')).map(function (c) { return c.value; });
+    var data = {
+      _subject: 'Handyman request' + (f.address.value ? ' - ' + f.address.value : ''),
+      name: f.name.value,
+      contact: f.contact.value,
+      address: f.address.value,
+      units: f.units.value,
+      reinspection_date: f.deadline.value,
+      needs: needs.join(', ') || 'Not specified',
+      preferred_day: f.day.value,
+      preferred_time: f.time.value,
+      details: f.details.value
+    };
+    btn.disabled = true;
+    status.textContent = 'Sending...';
+    fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('send failed');
+      f.reset();
+      status.textContent = "Thanks, your request was sent. I'll get back to you soon to confirm a time.";
+    }).catch(function () {
+      status.innerHTML = 'Something went wrong. Please email me at <a href="mailto:ppthornham@gmail.com">ppthornham@gmail.com</a> instead.';
+    }).then(function () { btn.disabled = false; });
+  });
+</script>
+</body>
+</html>
